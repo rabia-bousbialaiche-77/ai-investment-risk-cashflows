@@ -1,41 +1,41 @@
-# قاموس البيانات ومنهج المعالجة
+# Codebook and processing notes
 
-## الوحدات والسجلات
+## Units and records
 
-كل ملف نصي مفصول بفواصل، بترميز UTF-8 مع علامة BOM ونقطة عشرية. اللاحقة _m تعني مليون دولار أمريكي جارٍ، و_pct تعني نسبة مئوية على مقياس 0 إلى 100 يمكن أن تتجاوزه، و_pp تعني نقطة مئوية. الرمز الفارغ في معدلات النمو يعني غياب الفترة السابقة في المجموعة. تعرض المخرجات ست خانات عشرية بحد أقصى.
+Every file is comma-separated text, encoded in UTF-8 with a byte-order mark (BOM) and a decimal point. The suffix `_m` means millions of current US dollars, `_pct` a percentage on a 0–100 scale that can be exceeded, and `_pp` percentage points. An empty value in a growth-rate field means that the previous period is missing from the group. Outputs show at most six decimal places.
 
-| الحقل | المعنى |
+| Field | Meaning |
 |---|---|
-| firm | AMZN أمازون، GOOG ألفابت، META ميتا، MSFT مايكروسوفت |
-| start, end, year | بداية الفترة ونهايتها بصيغة ISO وسنة نهايتها |
-| window | FY سنة مالية، 9M يناير إلى سبتمبر، H2 يوليو إلى ديسمبر، Q3 يوليو إلى سبتمبر، ويشير الرمزان الأخيران إلى السنة التقويمية |
-| capex_m | إجمالي مشتريات الممتلكات والمعدات النقدية أو الإضافات بالقيمة الموجبة، قبل حصيلة البيع والحوافز. يستبعد البنود غير النقدية |
-| ocf_m | صافي التدفق النقدي من أنشطة التشغيل |
-| source, url | مفتاح المصدر ورابطه في ملف البيانات المنقولة |
-| method | reported من القوائم، أو bridge للفترة التقويمية المستخرجة لمايكروسوفت |
-| source_ids, source_urls | مفتاح أو معادلة مفاتيح المصدر وروابطها بالترتيب، مفصولة بشرطة عمودية |
-| gap_m | المشتريات ناقص التدفق. الموجب يعني عجزًا حسابيًا، والسالب فائضًا |
-| ratio_pct, weight_pct | المشتريات مقسومة على التدفق مضروبة في 100، وحصة الشركة من التدفق المجمع في الفترة نفسها |
-| mean_pct | متوسط نسب الشركات بأوزان متساوية. نسبة التجميع ratio_pct في ملف المجاميع تساوي نسبة مجموع البسط إلى مجموع المقام |
-| capex_yoy_pct, ocf_yoy_pct | التغير عن الفترة المناظرة السابقة، مئة مضروبة في النسبة بين القيمتين مطروحًا منها واحد |
+| firm | AMZN Amazon, GOOG Alphabet, META Meta Platforms, MSFT Microsoft |
+| start, end, year | Start and end of the period in ISO format, and the year in which it ends |
+| window | FY fiscal year; 9M January–September; H2 July–December; Q3 July–September. The last two refer to the calendar year |
+| capex_m | Total cash purchases of, or additions to, property and equipment as a positive value, before sale proceeds and incentives. Non-cash items are excluded |
+| ocf_m | Net cash provided by operating activities |
+| source, url | Source key and its link in the transcribed data file |
+| method | `reported` from the financial statements, or `bridge` for the calendar period derived for Microsoft |
+| source_ids, source_urls | Source key, or formula of source keys, and their links in order, separated by a vertical bar |
+| gap_m | Purchases minus operating cash flow. A positive value is an accounting deficit, a negative value a surplus |
+| ratio_pct, weight_pct | Purchases divided by operating cash flow times 100, and the firm's share of pooled operating cash flow in the same period |
+| mean_pct | Equal-weighted mean of the firm ratios. The aggregate `ratio_pct` in the aggregates file is the ratio of the summed numerator to the summed denominator |
+| capex_yoy_pct, ocf_yoy_pct | Change from the corresponding previous period: 100 × (ratio of the two values − 1) |
 
-## ملفات الإدخال
+## Input files
 
-- **data/reported.csv** يحتوي على 35 سجلًا. لكل شركة نُقلت أعمدة 2020–2022 من تقرير 2022 وأعمدة 2023–2025 من تقرير 2025. أضيفت سنة مايكروسوفت 2026 وستة سجلات من إفصاحات الأشهر التسعة للشركات الثلاث وأربعة سجلات مساعدة لمايكروسوفت. المجموع 70 قيمة مالية. تمثل الأقواس في بند المشتريات بالقوائم تدفقات خارجة وعُكست إشارتها فقط. يُستخدم بند المشتريات الإجمالي حتى لو أعلنت الشركة مقياسًا صافيًا مختلفًا في مناقشة الإدارة.
-- **data/supplement.csv** يتضمن متحصلات البيع والحوافز لأمازون في الفترتين من بند Proceeds from property and equipment sales and incentives، والتزامات ميتا من فقرة Leases التي تتناول العقود التي لم تبدأ بعد. تعد التزامات ميتا رصيدًا تعاقديًا متعدد السنوات بمليارات الدولارات ولا تدخل ضمن المجاميع النقدية.
-- **data/scenarios.csv** يحدد key المدخل، وhorizon أفقه، وvalue قيمته، وunit وحدته، وprecision صفة التقريب، وsource المصدر. تُسجل الخسائر بمقادير موجبة تُطرح من المرجع عند تطابق الوحدة. 3.0 تقريب حسابي لعبارة «قرابة ثلاث». لا يضاف مبلغ 1.7 تريليون إلى خسارة النمو. تخص بيانات صندوق النقد لعام 2028 مستويات مقارنة بخط أساس. لا تُجمع الآثار المباشرة والكلية.
-- **data/sources.csv** يربط id بالعنوان أو موضع البند title_or_locator والرابط url وتاريخ الاطلاع accessed. المصدر B2 إعادة نشر للمصدر B1. المصدر I2 فصل من التقرير I1. لا تُعامل إعادة النشر كدليل مستقل.
+- **data/reported.csv** contains 35 records. For each firm, the 2020–2022 columns were transcribed from the 2022 report and the 2023–2025 columns from the 2025 report. Microsoft's fiscal 2026, six records from the January–September disclosures of the other three firms and four auxiliary Microsoft records were added, for a total of 70 financial values. Parentheses around purchases in the statements denote cash outflows; only their sign was reversed. The gross purchases line is used even where a firm reports a different net measure in its management discussion.
+- **data/supplement.csv** holds Amazon's proceeds from property and equipment sales and incentives in both windows (line item *Proceeds from property and equipment sales and incentives*), and Meta's commitments from the *Leases* note on leases that have not yet commenced. Meta's commitments are a multi-year contractual balance in billions of dollars and are not included in the cash totals.
+- **data/scenarios.csv** gives the input `key`, its `horizon`, `value`, `unit`, `precision` (rounding attribute) and `source`. Losses are recorded as positive magnitudes that are subtracted from the baseline when units match. The value 3.0 is an arithmetic rounding of the phrase "nearly three". The USD 1.7 trillion amount is not added to the growth loss. The IMF figures for 2028 are levels relative to a baseline. Direct and total effects are not summed.
+- **data/sources.csv** links each `id` to its title or line-item locator (`title_or_locator`), its `url` and the date it was `accessed`. Source B2 is a republication of source B1; source I2 is a chapter of report I1. A republication is not treated as independent evidence.
 
-## توحيد الفترات والتفكيك
+## Period alignment and decomposition
 
-لكلٍّ من المشتريات والتدفق في مايكروسوفت، تُطرح الأشهر الستة المنتهية في ديسمبر السابق من السنة المالية المنتهية في يونيو، ثم يضاف الربع المنتهي في سبتمبر من السنة المطلوبة. تُستبعد السنة المالية 2026 من الاتجاه السنوي لأنها مدخل مساعد. لا تُجمع فترتا الأشهر التسعة مع السنوات الكاملة. يُستخدم الثلاثي window وyear وfirm مفتاحًا فريدًا في ملف panel.
+For both purchases and operating cash flow at Microsoft, the six months ending in the previous December are subtracted from the fiscal year ending in June, and the quarter ending in September of the target year is then added. Fiscal 2026 is excluded from the annual trend because it is an auxiliary input. The two January–September windows are not combined with full years. The triple `window`, `year` and `firm` is a unique key in the panel file.
 
-- **contributions** تعرض حقول delta_capex_m وdelta_ocf_m وdelta_gap_m تغير كل بند في الأشهر التسعة من 2026 مقابل 2025. يقيس share_delta_capex_pct حصة الشركة في الزيادة الكلية. يساوي within_pp متوسط وزن الشركة ككسر عشري مضروبًا في تغير نسبتها بالنقاط. ويساوي composition_pp متوسط نسبتها المئوية مضروبًا في تغير وزنها ككسر. يجمع البرنامج الحدين ويختبر تطابقهما مع التغير الكلي قبل التقريب.
-- **exclusions** تعيد حساب نسبة المجموع بعد حذف omitted من الفترتين. يعرض ratio_2025_pct وratio_2026_pct النسبتين وchange_pp الفرق بينهما.
-- **alternative** يعرض amzn_net_m بعد خصم المتحصلات من مشتريات أمازون فقط، ثم adjusted_total_m للمجموع المعدّل ونسبته.
-- **stress** يجمع تغير التدفق ocf_change_pct بقيم −10 و0 و10 مع خفض المشتريات capex_cut_pct بقيم 0 و5 و10 و20. يمثل break_even_cut_pct نسبة الخفض التي تجعل الفجوة صفرًا قياسًا بالإنفاق الأصلي. تعني القيمة السالبة وجود مجال للزيادة قبل التساوي.
-- **growth** يعرض baseline مرجع النمو وcase الصدمة. يُطرح loss_pp من base_pct للحصول على remaining_pct. تغيير المرجع تجربة حساسية حسابية فقط.
+- **contributions** reports, in `delta_capex_m`, `delta_ocf_m` and `delta_gap_m`, the change in each item between January–September 2025 and 2026. `share_delta_capex_pct` measures the firm's share of the total increase. `within_pp` equals the firm's average weight (as a fraction) times the change in its ratio in points; `composition_pp` equals its average ratio (in per cent) times the change in its weight (as a fraction). The program sums the two terms and checks that they match the total change before rounding.
+- **exclusions** recomputes the aggregate ratio after dropping the `omitted` firm from both periods. `ratio_2025_pct` and `ratio_2026_pct` give the two ratios and `change_pp` their difference.
+- **alternative** reports `amzn_net_m`, Amazon's purchases net of proceeds (Amazon only), followed by the adjusted total `adjusted_total_m` and its ratio.
+- **stress** crosses a change in operating cash flow `ocf_change_pct` of −10, 0 and +10 with a cut in purchases `capex_cut_pct` of 0, 5, 10 and 20. `break_even_cut_pct` is the cut, relative to original spending, that brings the gap to zero. A negative value means there is room to increase spending before break-even.
+- **growth** gives the growth `baseline` and the shock `case`. `loss_pp` is subtracted from `base_pct` to obtain `remaining_pct`. Changing the baseline is an arithmetic sensitivity exercise only.
 
-## نطاق التحقق
+## Scope of verification
 
-تتحقق الاختبارات من الحسابات والبصمات. يتطلب تدقيق النقل المستقل الرجوع إلى الروابط الأصلية ومطابقة تواريخ الأعمدة. لم تُقدّر آثار سببية، ولم يُسند احتمال عددي إلى أي سيناريو.
+The tests check the computations and file checksums. An independent check of the transcription requires going back to the original links and matching column dates. No causal effects are estimated, and no numerical probability is assigned to any scenario.

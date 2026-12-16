@@ -1,41 +1,52 @@
 # AI investment risk, corporate cash flows and global growth
 
-## بيانات دراسة مخاطر تعثّر الاستثمار في الذكاء الاصطناعي
+## Data and replication code, version 1.0.0
 
-الإصدار 1.0.0، تاريخ تجميع البيانات 16 ديسمبر 2026.
+Version 1.0.0; data compiled on 16 December 2026.
 
-تضم الحزمة بنودًا مالية من إفصاحات أمازون وألفابت وميتا ومايكروسوفت، وحسابات الدراسة وسيناريوهات الاقتصاد الكلي المنشورة. ابدأ بملف [بيانات الشركات](results/panel.csv) وانظر [قاموس المتغيرات](CODEBOOK.md) و[دليل الإيداع](DEPOSIT_AR.md).
+The package contains financial line items from the disclosures of Amazon, Alphabet, Meta Platforms and Microsoft, the computations of the study and the published macroeconomic scenarios it uses. Start with the [firm-level panel](results/panel.csv), and see the [codebook](CODEBOOK.md) for variable definitions.
 
-**حدود الاستخدام** تشمل مشتريات الأصول أنشطة الشركات كافة. لا تقيس هذه السلسلة استثمارات الذكاء الاصطناعي وحدها. لا تمثل السيناريوهات خسائر مرصودة أو تقديرات لاحتمال حدوث أزمة. لم تُنسخ شفرة نموذج بلومبرغ أو تقارير الجهات الأصلية.
+This replication package contains 35 reported company-period pairs of cash purchases of property and equipment and operating cash flow, taken from 14 disclosures. The analysis uses 24 fiscal firm-years (2020–2025) and eight matched January–September observations (2025 and 2026). Microsoft calendar values are reconstructed from three reports per period. These windows overlap: do not stack them as independent annual observations. Scenario magnitudes are attributed inputs, including a rounded severe-case proxy.
 
-### إعادة إنتاج النتائج
+**Limits of use.** Purchases of assets cover all business activities of the firms; the series does not measure AI investment alone. The scenarios are not observed losses or estimates of the probability of a crisis. Neither the code of the Bloomberg Economics model (Global SHOK) nor the reports of the original sources are reproduced here.
 
-فك الضغط وافتح موجه الأوامر في المجلد الذي يحتوي على البرنامج. استخدم Python 3.9 أو أحدث، من دون اتصال بالإنترنت أو حزم خارجية.
+### Reproducing the results
+
+Unzip the archive and open a terminal in the folder that contains the scripts. Use Python 3.9 or later; no internet connection or external packages are needed.
 
 ```bash
 python reproduce.py
 python verify.py
 ```
 
-يُعيد الأمر الأول كتابة الجداول المشتقة في results فقط. يتحقق الثاني من سلامة الملفات الأساسية وبصمات المخرجات في الإصدار الموزع. عند تعديل البيانات، اعمل على نسخة منفصلة وتوقع اختلاف البصمات. لا تستخدم خيار تعطيل الاختبارات في بايثون.
+The first command rewrites only the derived tables in `results/`. The second checks the integrity of the core files and the checksums of the outputs in the distributed version (`SHA256SUMS.txt`). If you modify the data, work on a separate copy and expect the checksums to differ. Do not run Python with assertions disabled (`-O`).
 
-تبلغ مشتريات يناير إلى سبتمبر 2026 في البيانات الأصلية والمستنتجة معًا 496723 مليون دولار مقابل 497983 مليونًا للتدفق التشغيلي. تمثل النسبة 99.746979%. المبالغ المعروضة في المقال بالمليار تُقسم على 1000. استخدم القيم غير المقربة للحساب.
+January–September 2026 purchases, reported and derived together, total USD 496,723 million against USD 497,983 million of operating cash flow, a ratio of 99.746979%. Amounts shown in the article in billions are these values divided by 1,000. Use the unrounded values for computation. Results are UTF-8 CSV files with a BOM, comma separators and decimal points.
 
-### خريطة النتائج
+### Map of results
 
-| موضع الدراسة | ملف التحليل |
+| Exhibit in the study | Results file |
 |---|---|
-| الجدول 1 والشكل 1 | [aggregates.csv](results/aggregates.csv) — الصفوف السنوية ثم فترتا الأشهر التسعة |
-| الجدول 2 | [panel.csv](results/panel.csv) مع الإجمالي من ملف التجميع |
-| الجدول 3 | [contributions.csv](results/contributions.csv) و[exclusions.csv](results/exclusions.csv) |
-| اختبار المشتريات الصافية لأمازون | [alternative.csv](results/alternative.csv) |
-| الجدول 4 | [stress.csv](results/stress.csv) |
-| الجدول 5 | [growth.csv](results/growth.csv) و[scenarios.csv](data/scenarios.csv) |
-| روابط بنود القوائم والمراجع | [sources.csv](data/sources.csv) |
+| Table 1 and Figure 1 | [aggregates.csv](results/aggregates.csv) — annual rows, then the two January–September windows |
+| Table 2 | [panel.csv](results/panel.csv), with the total from the aggregates file |
+| Table 3 | [contributions.csv](results/contributions.csv) and [exclusions.csv](results/exclusions.csv) |
+| Amazon net-purchases check | [alternative.csv](results/alternative.csv) |
+| Table 4 and Figure 3 (stress grid) | [stress.csv](results/stress.csv) |
+| Table 5 | [growth.csv](results/growth.csv) and [scenarios.csv](data/scenarios.csv) |
+| Links to statement line items and references | [sources.csv](data/sources.csv) |
 
-### English summary
+The three figures of the English manuscript are in `figures/` (PDF): fiscal-year trend, January–September coverage ratios, and the stress-test grid.
 
-This replication package contains 35 reported company-period pairs of cash purchases and operating cash flow from 14 disclosures. The analysis uses 24 fiscal firm-years (2020–2025) and eight matched January–September observations (2025 and 2026). Microsoft calendar values are reconstructed from three reports per period. These windows overlap. Do not stack them as independent annual observations. All company figures cover the consolidated business. Scenario magnitudes are attributed inputs, including a rounded severe-case proxy. The script reproduces the paper’s numerical exhibits, not the proprietary Global SHOK model. Run the two commands above with Python 3.9+ from the extracted folder. Results use UTF-8 CSV with BOM, comma separators and decimal points.
+### Contents
+
+- `data/` — transcribed inputs (`reported.csv`, `supplement.csv`, `scenarios.csv`, `sources.csv`)
+- `results/` — derived tables written by `reproduce.py`
+- `figures/` — figures of the study
+- `reproduce.py`, `verify.py` — replication and verification scripts (Python standard library only)
+- `CODEBOOK.md` — variable definitions and processing notes
+- `metadata.json`, `CITATION.cff` — descriptive metadata and citation
+- `LICENSE` (MIT, code), `LICENSE-DATA.md` (CC BY 4.0, data and documentation)
+- `SHA256SUMS.txt` — checksums used by `verify.py`
 
 ### Citation and rights
 
@@ -50,4 +61,4 @@ Bousbia Laiche, R. (2026). *AI investment risk and operating cash flow in four U
 
 **Licences.** The compiled data, results tables, figures and documentation are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0; see `LICENSE-DATA.md`). The code (`reproduce.py`, `verify.py`) is released under the MIT licence (see `LICENSE`). The underlying company figures come from public filings and reports of Amazon, Alphabet, Meta Platforms and Microsoft, and the scenario magnitudes from the publications listed in `data/sources.csv`; cite those original sources when you use their figures. The compiler claims no ownership of the source reports.
 
-**Related article.** The data support the study «مخاطر تعثّر الاستثمار في الذكاء الاصطناعي وانتقالها إلى النمو العالمي» and its English version (under review). AI assistance was used for extraction, drafting and code generation; all figures were checked against the source filings.
+**Related article.** The data support the study *Risks of an AI investment bust and their transmission to global growth: an analysis of cash flows and financial stress tests, 2020–2026, with scenarios for 2027* (Arabic original and English version, under review). AI assistance was used for extraction, drafting and code generation; all figures were checked against the source filings.

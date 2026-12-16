@@ -1,7 +1,7 @@
 # Data licence
 
 The data files in `data/` and `results/`, the figures in `figures/` and the documentation
-(README.md, CODEBOOK.md, DEPOSIT_AR.md, metadata.json) are licensed under the
+(README.md, CODEBOOK.md, metadata.json, CITATION.cff) are licensed under the
 Creative Commons Attribution 4.0 International licence (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 

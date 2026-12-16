@@ -1,11 +1,9 @@
 {
   "title": "AI investment risk and operating cash flow in four US technology firms, 2020–2026: Data and replication code",
-  "title_ar": "مخاطر الاستثمار في الذكاء الاصطناعي والتدفقات التشغيلية لأربع شركات تكنولوجية أمريكية، 2020–2026. بيانات وبرنامج إعادة التحليل",
   "version": "1.0.0",
   "resource_type": "Dataset",
   "compiled": "2026-12-16",
-  "description": "Replication files for an Arabic study of AI investment risk. Cash purchases of property and equipment and operating cash flow from 14 public financial disclosures of Amazon, Alphabet, Meta Platforms and Microsoft. Data cover fiscal 2020–2025 and two aligned January–September windows in 2025 and 2026. Includes an accounting decomposition, stress tests and separately sourced global growth scenarios. Purchases cover all business activities. No AI-specific return or crash probability is estimated.",
-  "description_ar": "بيانات الإنفاق الرأسمالي النقدي والتدفقات التشغيلية من 14 إفصاحًا ماليًا لأربع شركات. تشمل 24 مشاهدة سنوية و8 مشاهدات لفترتين متطابقتين، مع تفكيك التغير واختبارات حساسية وسيناريوهات منشورة للنمو العالمي. تخص المشتريات الشركات بكامل أنشطتها.",
+  "description": "Replication files for a study of AI investment risk, operating cash flows and global growth. Cash purchases of property and equipment and operating cash flow from 14 public financial disclosures of Amazon, Alphabet, Meta Platforms and Microsoft. Data cover fiscal 2020–2025 and two aligned January–September windows in 2025 and 2026. Includes an accounting decomposition, stress tests and separately sourced global growth scenarios. Purchases cover all business activities. No AI-specific return or crash probability is estimated.",
   "keywords": [
     "Artificial intelligence",
     "capital expenditure",
@@ -13,11 +11,10 @@
     "credit risk",
     "global growth",
     "stress testing",
-    "الذكاء الاصطناعي",
-    "النمو العالمي"
+    "technology foresight",
+    "scenarios"
   ],
   "languages": [
-    "ar",
     "en"
   ],
   "formats": [
@@ -31,7 +28,6 @@
     2027,
     2028
   ],
-  "related_study_ar": "مخاطر تعثّر الاستثمار في الذكاء الاصطناعي وانتقالها إلى النمو العالمي",
   "creators": [
     {
       "name": "Bousbia Laiche, Rabia",
@@ -44,5 +40,6 @@
     "data": "CC-BY-4.0",
     "code": "MIT"
   },
-  "repository": "https://github.com/rabia-bousbialaiche-77/ai-investment-risk-cashflows"
+  "repository": "https://github.com/rabia-bousbialaiche-77/ai-investment-risk-cashflows",
+  "related_study": "Risks of an AI investment bust and their transmission to global growth: an analysis of cash flows and financial stress tests, 2020–2026, with scenarios for 2027"
 }
