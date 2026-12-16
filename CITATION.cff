@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite them as below."
+title: "AI investment risk and operating cash flow in four US technology firms, 2020–2026: Data and replication code"
+version: 1.0.0
+date-released: 2026-12-16
+doi: 10.5281/zenodo.25306431
+license: CC-BY-4.0
+repository-code: "https://github.com/rabia-bousbialaiche-77/ai-investment-risk-cashflows"
+type: dataset
+authors:
+  - family-names: "Bousbia Laiche"
+    given-names: "Rabia"
+    orcid: "https://orcid.org/0000-0002-0150-4310"
+    affiliation: "University of El Oued, Algeria"
+keywords:
+  - artificial intelligence
+  - capital expenditure
+  - operating cash flow
+  - stress testing
+  - global growth

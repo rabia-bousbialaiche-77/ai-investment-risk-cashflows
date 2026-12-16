@@ -1,0 +1,9 @@
+﻿key,horizon,value,unit,precision,source
+imf_combined,2028,1.1,GDP_level_loss_pct,by_2028,I2
+bloomberg_base,2027,3.1,growth_pct,published,B1
+imf_base,2027,3.4,growth_pct,published,I1
+bust,2027,1.3,growth_loss_pp,published,B2
+severe,2027,3.0,growth_loss_pp,nearly_3_proxy,B2
+bust_cost,2027,1.7,trillion_USD_loss,published,B2
+imf_direct_gdp,2028,0.4,GDP_level_loss_pct,up_to_by_2028,I2
+imf_direct_inv,2028,1.3,investment_level_loss_pct,up_to_by_2028,I2

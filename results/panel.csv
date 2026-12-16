@@ -1,0 +1,33 @@
+﻿window,year,firm,capex_m,ocf_m,gap_m,ratio_pct,weight_pct,method,source_ids,source_urls
+FY,2020,AMZN,40140,66064,-25924,60.759264,28.6475,reported,amzn2022,https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm
+FY,2020,GOOG,22281,65124,-42843,34.213193,28.239886,reported,goog2022,https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/goog-20221231.htm
+FY,2020,META,15163,38747,-23584,39.133352,16.80196,reported,meta2022,https://www.sec.gov/Archives/edgar/data/1326801/000132680123000052/meta-12312022x10kars.htm
+FY,2020,MSFT,15441,60675,-45234,25.448702,26.310654,reported,msft2022,https://www.microsoft.com/investor/reports/ar22/index.html
+FY,2021,AMZN,61053,46327,14726,131.787079,17.00685,reported,amzn2022,https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm
+FY,2021,GOOG,24640,91652,-67012,26.884301,33.645862,reported,goog2022,https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/goog-20221231.htm
+FY,2021,META,18690,57683,-38993,32.401227,21.175689,reported,meta2022,https://www.sec.gov/Archives/edgar/data/1326801/000132680123000052/meta-12312022x10kars.htm
+FY,2021,MSFT,20622,76740,-56118,26.872557,28.171599,reported,msft2022,https://www.microsoft.com/investor/reports/ar22/index.html
+FY,2022,AMZN,63645,46752,16893,136.133214,16.831979,reported,amzn2022,https://www.sec.gov/Archives/edgar/data/1018724/000101872423000004/amzn-20221231.htm
+FY,2022,GOOG,31485,91495,-60010,34.411716,32.940664,reported,goog2022,https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/goog-20221231.htm
+FY,2022,META,31431,50475,-19044,62.270431,18.172359,reported,meta2022,https://www.sec.gov/Archives/edgar/data/1326801/000132680123000052/meta-12312022x10kars.htm
+FY,2022,MSFT,23886,89035,-65149,26.827652,32.054998,reported,msft2022,https://www.microsoft.com/investor/reports/ar22/index.html
+FY,2023,AMZN,52729,84946,-32217,62.073553,24.59444,reported,amzn2025,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm
+FY,2023,GOOG,32251,101746,-69495,31.697561,29.458549,reported,goog2025,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+FY,2023,META,27045,71113,-44068,38.031021,20.589368,reported,meta2025,https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm
+FY,2023,MSFT,28107,87582,-59475,32.092211,25.357642,reported,msft2025,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm
+FY,2024,AMZN,82999,115877,-32878,71.626811,25.690386,reported,amzn2025,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm
+FY,2024,GOOG,52535,125299,-72764,41.927709,27.77928,reported,goog2025,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+FY,2024,META,37256,91328,-54072,40.793623,20.247776,reported,meta2025,https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm
+FY,2024,MSFT,44477,118548,-74071,37.518136,26.282557,reported,msft2025,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm
+FY,2025,AMZN,131819,139514,-7695,94.484425,25.083919,reported,amzn2025,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm
+FY,2025,GOOG,91447,164713,-73266,55.518994,29.614573,reported,goog2025,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+FY,2025,META,69691,115800,-46109,60.182211,20.820261,reported,meta2025,https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm
+FY,2025,MSFT,64551,136162,-71611,47.4075,24.481246,reported,msft2025,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm
+9M,2025,AMZN,92297,85055,7242,108.514491,21.173762,reported,asept,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
+9M,2025,GOOG,63596,112311,-48715,56.624908,27.958925,reported,gsept,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+9M,2025,META,48308,79586,-31278,60.699118,19.812298,reported,msep,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
+9M,2025,MSFT,53218,124748,-71530,42.660403,31.055016,bridge,msft2025 - xdec + xsep,https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm | https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/msft-20251231.htm | https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm
+9M,2026,AMZN,175670,113841,61829,154.311715,22.860419,reported,asept,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
+9M,2026,GOOG,131953,127149,4804,103.778244,25.532799,reported,gsept,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+9M,2026,META,83055,96873,-13818,85.735964,19.453074,reported,msep,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
+9M,2026,MSFT,106045,160120,-54075,66.228454,32.153708,bridge,xfy - xdec + xsep,https://www.microsoft.com/investor/reports/ar26/index.html | https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/msft-20251231.htm | https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm
